@@ -80,7 +80,7 @@
     "jsonwebtoken": "9.0.3",
     "luxon": "3.7.2",
     "pino": "10.4.0",
-    "ua-parser-js": "2.0.10",
+    "ua-parser-js": "1.0.41",
     "uuid": "11.1.1",
     "winston": "3.19.0"
   },
