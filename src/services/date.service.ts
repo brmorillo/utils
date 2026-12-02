@@ -25,9 +25,7 @@ function parseDateTime(date: DateTime | string): DateTime {
   const parsed = typeof date === 'string' ? DateTime.fromISO(date) : date;
   if (!parsed.isValid) {
     throw new ValidationError(
-      `Invalid date${
-        parsed.invalidReason ? `: ${parsed.invalidReason}` : ''
-      }`,
+      `Invalid date${parsed.invalidReason ? `: ${parsed.invalidReason}` : ''}`,
     );
   }
   return parsed;

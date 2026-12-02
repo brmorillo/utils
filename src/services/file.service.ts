@@ -230,11 +230,7 @@ export class FileUtils {
    * FileUtils.getFileExtension({ filePath: './data.txt' }); // '.txt'
    * ```
    */
-  public static getFileExtension({
-    filePath,
-  }: {
-    filePath: string;
-  }): string {
+  public static getFileExtension({ filePath }: { filePath: string }): string {
     return path.extname(filePath);
   }
 

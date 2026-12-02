@@ -155,7 +155,9 @@ export class CryptUtils {
     authTag: string;
   }): string | object {
     if (typeof encryptedData !== 'string') {
-      throw new ValidationError('Invalid input: encryptedData must be a string.');
+      throw new ValidationError(
+        'Invalid input: encryptedData must be a string.',
+      );
     }
     if (Buffer.byteLength(secretKey) !== 32) {
       throw new ValidationError('Invalid secretKey: must be 32 bytes.');
@@ -313,9 +315,14 @@ export class CryptUtils {
     }
 
     try {
-      const decipher = crypto.createDecipheriv('chacha20-poly1305', key, nonce, {
-        authTagLength: 16,
-      });
+      const decipher = crypto.createDecipheriv(
+        'chacha20-poly1305',
+        key,
+        nonce,
+        {
+          authTagLength: 16,
+        },
+      );
       decipher.setAuthTag(Buffer.from(authTag, 'base64'));
       const decrypted = Buffer.concat([
         decipher.update(Buffer.from(encryptedData, 'base64')),

@@ -414,7 +414,9 @@ export class SortUtils {
       throw new ValidationError('Input must be an array');
     if (array.length === 0) return inPlace ? array : [];
     if (array.some(num => num < 0))
-      throw new ValidationError('Radix Sort only supports non-negative integers');
+      throw new ValidationError(
+        'Radix Sort only supports non-negative integers',
+      );
 
     const source = array;
     let working: number[] = [...array];

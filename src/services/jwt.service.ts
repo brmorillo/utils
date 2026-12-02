@@ -39,7 +39,9 @@ export class JWTUtils {
     }
 
     if (!secretKey || typeof secretKey !== 'string') {
-      throw new ValidationError('Invalid secretKey: must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid secretKey: must be a non-empty string.',
+      );
     }
 
     try {
@@ -64,9 +66,15 @@ export class JWTUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to generate JWT token: ${errorMessage}`, 'JWT_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to generate JWT token: ${errorMessage}`,
+        'JWT_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -106,7 +114,9 @@ export class JWTUtils {
     }
 
     if (!secretKey || typeof secretKey !== 'string') {
-      throw new ValidationError('Invalid secretKey: must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid secretKey: must be a non-empty string.',
+      );
     }
 
     try {
@@ -121,9 +131,15 @@ export class JWTUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to verify JWT token: ${errorMessage}`, 'JWT_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to verify JWT token: ${errorMessage}`,
+        'JWT_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -173,9 +189,15 @@ export class JWTUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to decode JWT token: ${errorMessage}`, 'JWT_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to decode JWT token: ${errorMessage}`,
+        'JWT_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -217,7 +239,9 @@ export class JWTUtils {
     }
 
     if (!secretKey || typeof secretKey !== 'string') {
-      throw new ValidationError('Invalid secretKey: must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid secretKey: must be a non-empty string.',
+      );
     }
 
     try {
@@ -249,9 +273,15 @@ export class JWTUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to refresh JWT token: ${errorMessage}`, 'JWT_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to refresh JWT token: ${errorMessage}`,
+        'JWT_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -280,7 +310,10 @@ export class JWTUtils {
     try {
       const decoded = jwt.decode(token) as { exp?: number };
       if (!decoded || !decoded.exp) {
-        throw new BaseError('Invalid token or missing expiration claim.', 'JWT_ERROR');
+        throw new BaseError(
+          'Invalid token or missing expiration claim.',
+          'JWT_ERROR',
+        );
       }
 
       // Compare expiration timestamp with current time
@@ -289,9 +322,15 @@ export class JWTUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to check JWT token expiration: ${errorMessage}`, 'JWT_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to check JWT token expiration: ${errorMessage}`,
+        'JWT_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -320,7 +359,10 @@ export class JWTUtils {
     try {
       const decoded = jwt.decode(token) as { exp?: number };
       if (!decoded || !decoded.exp) {
-        throw new BaseError('Invalid token or missing expiration claim.', 'JWT_ERROR');
+        throw new BaseError(
+          'Invalid token or missing expiration claim.',
+          'JWT_ERROR',
+        );
       }
 
       const currentTimestamp = Math.floor(Date.now() / 1000);

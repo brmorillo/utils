@@ -254,7 +254,9 @@ export class SnowflakeUtils {
     epoch?: Date;
   }): bigint {
     if (!(timestamp instanceof Date) || isNaN(timestamp.getTime())) {
-      throw new ValidationError('Invalid timestamp: must be a valid Date object.');
+      throw new ValidationError(
+        'Invalid timestamp: must be a valid Date object.',
+      );
     }
 
     if (!(epoch instanceof Date) || isNaN(epoch.getTime())) {
@@ -301,13 +303,17 @@ export class SnowflakeUtils {
     toFormat: SnowflakeFormat;
   }): bigint | string | number {
     if (snowflakeId === undefined || snowflakeId === null) {
-      throw new ValidationError('Invalid Snowflake ID: must not be null or undefined.');
+      throw new ValidationError(
+        'Invalid Snowflake ID: must not be null or undefined.',
+      );
     }
 
     try {
       // First, check if the ID is valid
       if (typeof snowflakeId === 'string' && !/^\d+$/.test(snowflakeId)) {
-        throw new ValidationError('Invalid Snowflake ID: must contain only digits.');
+        throw new ValidationError(
+          'Invalid Snowflake ID: must contain only digits.',
+        );
       }
 
       // Convert to BigInt for validation
@@ -352,7 +358,13 @@ export class SnowflakeUtils {
       if (error instanceof Error) {
         throw error;
       }
-      throw new BaseError('Invalid Snowflake ID', 'SNOWFLAKE_ERROR', undefined, undefined, { cause: error });
+      throw new BaseError(
+        'Invalid Snowflake ID',
+        'SNOWFLAKE_ERROR',
+        undefined,
+        undefined,
+        { cause: error },
+      );
     }
   }
 }

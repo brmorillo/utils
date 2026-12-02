@@ -43,11 +43,7 @@ export class RequestUtils {
    * @example
    * const requestData = RequestUtils.extractRequestData({ request });
    */
-  public static extractRequestData({
-    request,
-  }: {
-    request: HttpRequestLike;
-  }): {
+  public static extractRequestData({ request }: { request: HttpRequestLike }): {
     userAgent: string | undefined;
     ipAddress: string | undefined;
     xForwardedFor: string | undefined;
@@ -79,8 +75,7 @@ export class RequestUtils {
     const forwardedForRaw = RequestUtils.firstHeaderValue(
       headers['x-forwarded-for'],
     );
-    const xForwardedFor =
-      forwardedForRaw?.split(',')[0]?.trim() || undefined;
+    const xForwardedFor = forwardedForRaw?.split(',')[0]?.trim() || undefined;
     const xRealIp =
       RequestUtils.firstHeaderValue(headers['x-real-ip']) || undefined;
 

@@ -21,7 +21,9 @@ export class HashUtils {
     saltRounds?: number;
   }): string {
     if (!value || typeof value !== 'string') {
-      throw new ValidationError('Invalid input: value must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid input: value must be a non-empty string.',
+      );
     }
 
     if (typeof saltRounds !== 'number' || saltRounds < 4) {
@@ -35,9 +37,15 @@ export class HashUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to hash value using bcrypt: ${errorMessage}`, 'HASH_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to hash value using bcrypt: ${errorMessage}`,
+        'HASH_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -94,7 +102,9 @@ export class HashUtils {
     length?: number;
   }): string {
     if (length < 4) {
-      throw new ValidationError('Invalid length: must be greater than or equal to 4.');
+      throw new ValidationError(
+        'Invalid length: must be greater than or equal to 4.',
+      );
     }
 
     try {
@@ -127,7 +137,9 @@ export class HashUtils {
    */
   public static sha256Hash({ value }: { value: string }): string {
     if (!value || typeof value !== 'string') {
-      throw new ValidationError('Invalid input: value must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid input: value must be a non-empty string.',
+      );
     }
 
     try {
@@ -135,9 +147,15 @@ export class HashUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to hash value using SHA-256: ${errorMessage}`, 'HASH_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to hash value using SHA-256: ${errorMessage}`,
+        'HASH_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 
@@ -223,7 +241,9 @@ export class HashUtils {
    */
   public static sha512Hash({ value }: { value: string }): string {
     if (!value || typeof value !== 'string') {
-      throw new ValidationError('Invalid input: value must be a non-empty string.');
+      throw new ValidationError(
+        'Invalid input: value must be a non-empty string.',
+      );
     }
 
     try {
@@ -231,9 +251,15 @@ export class HashUtils {
     } catch (error) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
-      throw new BaseError(`Failed to hash value using SHA-512: ${errorMessage}`, 'HASH_ERROR', undefined, undefined, {
-        cause: error,
-      });
+      throw new BaseError(
+        `Failed to hash value using SHA-512: ${errorMessage}`,
+        'HASH_ERROR',
+        undefined,
+        undefined,
+        {
+          cause: error,
+        },
+      );
     }
   }
 

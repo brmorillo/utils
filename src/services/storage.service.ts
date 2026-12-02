@@ -74,11 +74,17 @@ export class StorageService {
         return new LocalStorageProvider(options.local);
       case 's3':
         if (!options.s3) {
-          throw new StorageError('S3 options are required when using S3 provider', 'STORAGE_CONFIG_ERROR');
+          throw new StorageError(
+            'S3 options are required when using S3 provider',
+            'STORAGE_CONFIG_ERROR',
+          );
         }
         return new S3StorageProvider(options.s3);
       default:
-        throw new StorageError(`Unsupported storage provider type: ${providerType}`, 'STORAGE_CONFIG_ERROR');
+        throw new StorageError(
+          `Unsupported storage provider type: ${providerType}`,
+          'STORAGE_CONFIG_ERROR',
+        );
     }
   }
 
