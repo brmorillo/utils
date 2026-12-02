@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [14.1.3](https://github.com/brmorillo/util/compare/v14.1.2...v14.1.3) (2026-12-02)
+
+### Bug Fixes
+
+* **deps:** downgrade ua-parser-js to 1.x (MIT) to drop AGPL-3.0 license from the dependency tree ([e5596ec](https://github.com/brmorillo/util/commit/e5596ec2da2fa5a7b19bee80382baf00ae78d16d))
+
 ## [14.1.2](https://github.com/brmorillo/util/compare/v14.1.1...v14.1.2) (2026-12-02)
 
 ### Styling
