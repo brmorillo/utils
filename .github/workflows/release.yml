@@ -1,83 +1,110 @@
 name: Release
 
-# When a release lands on main (the PR's "chore(release): vX.Y.Z" bump is merged),
-# tag the commit, publish to npm, and create a GitHub release. This also anchors
-# the next PR's version computation (commit-and-tag-version is tag-based).
+# On every push to main: run the full CI gate (type-check, lint, tests with
+# coverage, build, smoke test, gitleaks, dependency audit). If it passes and the
+# package.json version is not yet on npm, pack the tarball, tag the commit,
+# publish to npm (with provenance) and create a GitHub release.
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 permissions:
-  contents: write # create tags + GitHub releases
-  id-token: write # npm provenance
+  contents: read
 
 jobs:
-  release:
+  ci:
+    name: CI gate
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit
+
+  publish:
+    name: Pack and publish to npm
+    needs: ci
     runs-on: ubuntu-latest
-    environment: production
+    environment: Production
+    permissions:
+      contents: write # create tags + GitHub releases
+      id-token: write # npm provenance
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Read version from package.json
-        id: pkg
-        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
-
-      - name: Check whether this version is already tagged
-        id: tag
-        run: |
-          if git rev-parse "v${{ steps.pkg.outputs.version }}" >/dev/null 2>&1; then
-            echo "Tag v${{ steps.pkg.outputs.version }} already exists — nothing to release."
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Set up bun
-        if: steps.tag.outputs.exists == 'false'
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
       - name: Set up Node (for npm publish auth)
-        if: steps.tag.outputs.exists == 'false'
         uses: actions/setup-node@v6
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
 
+      - name: Check whether this version is already published
+        id: check
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "${name}@${version} is already on npm, nothing to release."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up bun
+        if: steps.check.outputs.publish == 'true'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Install dependencies
-        if: steps.tag.outputs.exists == 'false'
+        if: steps.check.outputs.publish == 'true'
         run: bun install --frozen-lockfile
 
       - name: Build
-        if: steps.tag.outputs.exists == 'false'
+        if: steps.check.outputs.publish == 'true'
         run: bun run build
 
-      - name: Create and push the tag
-        if: steps.tag.outputs.exists == 'false'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git tag -a "v${{ steps.pkg.outputs.version }}" -m "v${{ steps.pkg.outputs.version }}"
-          git push origin "v${{ steps.pkg.outputs.version }}"
+      - name: Pack tarball
+        if: steps.check.outputs.publish == 'true'
+        id: pack
+        run: echo "file=$(npm pack --silent | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload tarball as workflow artifact
+        if: steps.check.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: ${{ steps.pack.outputs.file }}
 
       - name: Publish to npm
-        if: steps.tag.outputs.exists == 'false'
-        run: npm publish --provenance --access public
+        if: steps.check.outputs.publish == 'true'
+        run: npm publish "${{ steps.pack.outputs.file }}" --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Create and push the tag
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          tag="v${{ steps.check.outputs.version }}"
+          if git rev-parse "$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$tag" -m "$tag"
+            git push origin "$tag"
+          fi
+
       - name: Create GitHub release
-        if: steps.tag.outputs.exists == 'false'
+        if: steps.check.outputs.publish == 'true'
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: v${{ steps.pkg.outputs.version }}
+          tag_name: v${{ steps.check.outputs.version }}
           generate_release_notes: true
+          files: ${{ steps.pack.outputs.file }}
