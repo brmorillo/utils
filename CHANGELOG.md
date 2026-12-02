@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [14.1.2](https://github.com/brmorillo/util/compare/v14.1.1...v14.1.2) (2026-12-02)
+
+### Styling
+
+* apply prettier 3.10 formatting ([33a837c](https://github.com/brmorillo/util/commit/33a837c06c7cf52599ae6cbfc3f99c9085e5ca82))
+
 ## [14.1.1](https://github.com/brmorillo/util/compare/v14.1.0...v14.1.1) (2026-06-17)
 
 
